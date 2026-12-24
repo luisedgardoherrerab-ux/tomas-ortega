@@ -2,9 +2,10 @@
 // vaso: alto, bajo o copa. pasos: qué se sirve con cada parte de la historia: [ml, color, nombre].
 // mezcla: color final. toque: con qué se termina (limon o naranja).
 const HISTORIAS = [
-  // --- De Tom (de: 'tom'). Los textos de Cadenas rotas y Reinvento son provisorios, hasta tener su relato.
+  // --- De Tom (de: 'tom'). El texto de Reinvento es provisorio, hasta tener su relato.
   { n: 'Cadenas rotas', de: 'tom', vaso: 'copa', mezcla: '#9a6132', toque: '', pasos: [[[60, '#f3dda6', 'tequila Espolòn reposado, 3 meses']], [[22.5, '#f6cf58', 'shrub de banana con vinagre de vino']], [[22.5, '#3b2117', 'cold brew salino al 10%'], [7.5, '#f4f0c4', 'solución cítrica']]], o: 'Segundo puesto en Brukbar',
-    t: ['Con este trago salí segundo en Brukbar y llegué a la final. Arranca con tequila, reposado tres meses.', 'Después entra la banana, pero no como la esperás: es un shrub, con base de vinagre de vino.', 'Y el café llega frío y salado, con un toque cítrico para cerrar.'],
+    t: ['Nació de las etiquetas de Espolòn, inspiradas en los grabados de José Guadalupe Posada. Y de algo que comparten México y Argentina: pueblos que se levantaron contra la opresión europea.', 'El shrub de banana es la parte ácida de la revolución.', 'El cold brew son las largas cabalgadas de los guerrilleros, de provincia en provincia, para levantarlas.'],
+    r: ['Arte e historia para que permanezcan,', 'con un laburo bien ancestral.'],
     h: 'Refrescado. Se sirve en copa presidente.' },
   { n: 'Rockgroni', de: 'tom', r: ['El clásico de siempre,', 'con la rebeldía de hoy.'], vaso: 'bajo', mezcla: '#e4543f', toque: '', pasos: [[[30, '#d92f3f', 'Campari']], [[22.5, '#ffd0a1', 'soju de durazno con naranja y hongo shiitake']], [[15, '#fff0dc', 'espumante']]], o: 'Un Negroni en clave de rock',
     t: ['Cuando pienso en algo clásico y con fuerza, pienso en el rock. Y toda banda tiene su frontman, el que jamás se toca: el Campari.', 'Pero en este show, el vermouth se bajó de la banda. Hubo que crear al bajista: soju de durazno, naranja y shiitake. Puro cuerpo y distorsión controlada.', 'Para que la banda suene completa entra el guitarrista: un espumante, y el trago evoluciona con cada sorbo.'],
