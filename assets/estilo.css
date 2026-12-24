@@ -56,7 +56,7 @@ dl{margin:0;display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:12px 14px
 .portada h1{position:absolute;z-index:1;left:calc(var(--lado) - .03em);bottom:66px;font:400 min(47vw,58svh)/.78 Bagel,sans-serif;letter-spacing:-.055em;color:var(--rojo)}
 .portada nav{position:absolute;z-index:1;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;gap:clamp(12px,3vw,40px);padding:0 var(--lado);background:var(--noche)}
 .portada nav a{color:var(--durazno);font-weight:600;text-decoration:none;padding:12px 0}.portada nav a:hover{text-decoration:underline;text-underline-offset:6px}
-@media(max-width:600px){.firma{top:auto;bottom:calc(74px + 36vw)}.portada nav{justify-content:space-between}.portada nav a{font-size:15.5px}}
+@media(max-width:600px){.portada .firma{top:auto;bottom:calc(74px + 36vw)}.portada nav{justify-content:space-between}.portada nav a{font-size:15.5px}}
 /* juego de flair */
 .tapa{position:relative;height:100svh;min-height:600px;max-height:900px;overflow:hidden;background:var(--salvia)}
 .tapa h2{position:absolute;left:0;right:0;top:clamp(56px,7svh,84px);text-align:center;font:400 min(39vw,42svh)/.86 Bagel,sans-serif;letter-spacing:-.05em;color:var(--rojo);transition:opacity .3s}
