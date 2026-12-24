@@ -107,7 +107,8 @@
     const k = quieto || !m.x ? 1 : 0.45; m.x += (tx - m.x) * k; m.y += (ty - m.y) * k;
   });
   // Tom: gorra para atrás, anteojos cuadrados, pelo largo, piercings y tatuajes
-  const PIEL = '#FFD3AE', SOMBRA = '#F0A581';
+  const PIEL = '#FFD3AE', SOMBRA = '#F0A581', RUBIO = '#F2C45A';
+  const pelo = (d) => { curva(RUBIO, d); trazo(d, 5); };
   const trazo = (d, w, f = C.b) => { c.strokeStyle = f; c.lineWidth = w; c.stroke(new Path2D(d)); };
   const persona = () => {
     const b = quieto ? 0 : -Math.abs(Math.sin(reloj * Math.PI * 88 / 60)) * 5; c.save(); c.translate(W / 2, suelo); c.scale(u, u); c.lineCap = c.lineJoin = 'round';
@@ -118,20 +119,20 @@
     trazo('M-30-114Q0-66 30-114', 3.5, C.d); curva(C.b, 'M-62-108Q-28-78 0-52 28-78 62-108L42-124Q24-94 0-76-24-94-42-124z');
     trazo('M-26-70Q-30-46-25-24M26-70Q30-46 25-28', 5, C.d); circ(-25, -21, 4.5, C.d); circ(25, -25, 4.5, C.d);
     c.translate(0, -222 + b); c.rotate(quieto ? 0 : Math.sin(reloj * 1.4) * 0.04 - 0.02);
-    curva(C.b, 'M-60-46C-80-20-74 14-80 40-86 58-74 66-80 82-62 86-46 82-38 66H38C46 84 60 84 78 88 74 68 88 58 79 38 72 12 80-20 60-46z');
+    pelo('M-62-46C-80-16-76 22-72 50-66 62-54 62-44 50L-40 60H40L44 50C54 62 66 62 72 50 76 22 80-16 62-46z');
     for (const s of [-1, 1]) { circ(s * 61, 14, 14, C.b); circ(s * 60, 14, 10, SOMBRA); circ(s * 62, 28, 6, C.b); circ(s * 62, 28, 2.6, C.d); }
-    const cara = new Path2D('M-57-46C-60 4-56 36-43 58-30 80-14 91 0 91S30 80 43 58C56 36 60 4 57-46 40-76-40-76-57-46z'); c.fillStyle = PIEL; c.fill(cara); c.save(); c.clip(cara); curva(SOMBRA, 'M34-60C48 0 42 50 6 96H70V-60z'); curva('#2a363b2b', 'M-60 26Q-46 52-27 50 0 43 27 50 46 52 60 26V100H-60z'); c.restore(); c.strokeStyle = C.b; c.lineWidth = 5; c.stroke(cara);
+    const cara = new Path2D('M-57-46C-60 4-56 36-43 58-30 80-14 91 0 91S30 80 43 58C56 36 60 4 57-46 40-76-40-76-57-46z'); c.fillStyle = PIEL; c.fill(cara); c.save(); c.clip(cara); curva(SOMBRA, 'M34-60C48 0 42 50 6 96H70V-60z'); curva('#2a363b14', 'M-60 26Q-46 52-27 50 0 43 27 50 46 52 60 26V100H-60z'); c.restore(); c.strokeStyle = C.b; c.lineWidth = 5; c.stroke(cara);
     // mechones, cejas y ojos
-    curva(C.b, 'M-54-52C-78-22-66 14-76 44-58 30-52 2-45-40z'); curva(C.b, 'M54-52C78-22 66 14 76 44 58 30 52 2 45-40z');
-    trazo('M-47-21L-13-19M47-23L13-19', 9.5);
+    pelo('M-52-54C-76-26-70-2-73 24-62 20-52 2-45-40z'); pelo('M52-54C76-26 70-2 73 24 62 20 52 2 45-40z');
+    trazo('M-47-21L-13-19M47-23L13-19', 8.5, '#6b4524');
     for (const s of [-1, 1]) { curva('#fff', s < 0 ? 'M-41 5Q-29 0-17 5-29 15-41 5z' : 'M41 5Q29 0 17 5 29 15 41 5z'); circ(s * 28 + 2, 7, 5.6, C.b); trazo(s < 0 ? 'M-41 4Q-29-1-17 4' : 'M41 4Q29-1 17 4', 4); }
     for (const s of [-1, 1]) { const l = new Path2D(s < 0 ? 'M-55-10H-9Q-7 18-19 27-31 33-44 27-55 19-55-10z' : 'M55-10H9Q7 18 19 27 31 33 44 27 55 19 55-10z'); c.fillStyle = '#ff847c3d'; c.fill(l); c.save(); c.clip(l); poli('#ffffff5c', [s * 32 - 16, 32], [s * 32 + 6, -12], [s * 32 + 14, -12], [s * 32 - 8, 32]); c.restore(); c.strokeStyle = C.b; c.lineWidth = 5.5; c.stroke(l); }
     trazo('M-9-4Q0-9 9-4M-9-11H9M-55-8L-64 4M55-8L64 4', 4.5);
-    trazo('M-5 14Q-8 30-12 37-10 45 0 44 10 45 12 37', 3.8); trazo('M-25 55Q-11 48 0 51 11 48 26 53', 5, '#2a363bb3');
-    trazo('M-22 62Q2 70 30 56', 4.5); trazo('M30 56l4-3', 3.5); trazo('M-8 71Q0 73 9 70', 3, SOMBRA); for (const s of [-1, 1]) { circ(s * 15, 76, 3.8, C.b); circ(s * 15, 76, 2.2, '#fff'); }
+    trazo('M-5 14Q-8 30-12 37-10 45 0 44 10 45 12 37', 3.8);
+    trazo('M-22 62Q2 70 30 56', 4.5); trazo('M30 56l4-3', 3.5); trazo('M-8 71Q0 73 9 70', 3, SOMBRA);
     // gorra para atrás
     curva(T, 'M-67-40C-72-134 72-134 67-40Q0-64-67-40z'); trazo('M-67-40C-72-134 72-134 67-40', 5); trazo('M-2-110Q-34-100-42-56M2-110Q34-100 42-56', 2.6, '#1d272b66');
-    curva(C.b, 'M-30-53C-25-90 25-90 30-53Q0-60-30-53z'); trazo('M-20-58q4-14 14-18M-6-59q2-10 12-14M8-59q2-7 9-9', 3, '#54443a'); trazo('M-67-40Q0-64 67-40', 9); trazo('M-24-54Q0-58 24-54', 4.5, C.d); circ(0, -110, 5, C.b);
+    pelo('M-30-53C-25-90 25-90 30-53Q0-60-30-53z'); trazo('M-20-58q4-14 14-18M-6-59q2-10 12-14M8-59q2-7 9-9', 3, '#B98525'); trazo('M-67-40Q0-64 67-40', 9); trazo('M-24-54Q0-58 24-54', 4.5, C.d); circ(0, -110, 5, C.b);
     c.restore();
   };
   const brazoTom = (m, s) => {
