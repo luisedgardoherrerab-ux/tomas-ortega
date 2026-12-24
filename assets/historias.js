@@ -11,7 +11,7 @@ const HISTORIAS = [
     t: ['Quise armar una banda de rock adentro de un cóctel. El Campari es el vocalista: sin él no hay banda.', 'El vermouth se bajó de la banda. En el bajo entró el soju de durazno y hongo, con esa profundidad que hace falta para que te atrape.', 'El espumante es el baterista: va marcando el tiempo.'],
     h: 'Refrescado. Se sirve en vaso corto.' },
   { n: 'Reinvento', de: 'tom', vaso: 'copa', mezcla: '#74301f', toque: '', pasos: [[[45, '#8f2338', 'vermouth rosso Ajenjo']], [[45, '#c98a45', 'jerez Néctar clarificado con queso azul']], [[3, '#FF847C', '3 dashes de bitter de naranja']]], o: 'Mewtwo contra Mew',
-    t: ['El desafío era crear un cóctel inspirado en una película taquillera de los 90. Soy fanático de Pokémon, así que elegí la obvia.', 'Me quedé con el comienzo, el que en muchos países no se vio: un científico investiga la clonación para recuperar a su hija, que murió.', 'Y con un encuentro: Mewtwo y la nena, en un espacio creado por ellos.'],
+    t: ['El vermouth es la historia. El desafío era una película taquillera de los 90 y, fanático de Pokémon, elegí la obvia: un científico investiga la clonación para recuperar a su hija, que murió.', 'El jerez con queso azul son Mewtwo y la niña, que se encuentran en un espacio creado por ellos.', 'Es el comienzo de la película, el que en muchos países no se vio. Tres dashes de bitter de naranja, y a la copa.'],
     r: ['No es un cóctel para cualquiera:', 'hay que estar listo para escuchar y comprender.'],
     h: 'Refrescado. Se sirve en copa cocktail.' },
   // --- Clásicos
