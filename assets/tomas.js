@@ -19,6 +19,6 @@
   }
   const andar = (ms) => { id = 0; dibujar(ms); if (ve && !quieto) id = requestAnimationFrame(andar); };
   const ro3 = new ResizeObserver(() => { medir(); if (!id) id = requestAnimationFrame(andar); }); ro3.observe(cv);
-  const io3 = new IntersectionObserver(([e]) => { ve = e.isIntersecting; if (ve && !id) id = requestAnimationFrame(andar); }); io3.observe(cv);
+  const io3 = new IntersectionObserver(([e]) => { ve = e.isIntersecting; document.body.classList.toggle('abajo', !ve); if (ve && !id) id = requestAnimationFrame(andar); }); io3.observe(cv);
   cv.onclick = () => { adelanto += CORTE; if (quieto) dibujar(performance.now()); }; // tocar la imagen pasa a la toma siguiente
 }

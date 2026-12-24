@@ -2,6 +2,17 @@
 // vaso: alto, bajo o copa. pasos: qué se sirve con cada parte de la historia: [ml, color, nombre].
 // mezcla: color final. toque: con qué se termina (limon o naranja).
 const HISTORIAS = [
+  // --- De Tom (de: 'tom'). Los textos de Cadenas rotas y Reinvento son provisorios, hasta tener su relato.
+  { n: 'Cadenas rotas', de: 'tom', vaso: 'copa', mezcla: '#9a6132', toque: '', pasos: [[[60, '#f3dda6', 'tequila Espolòn reposado, 3 meses']], [[22.5, '#f6cf58', 'shrub de banana con vinagre de vino']], [[22.5, '#3b2117', 'cold brew salino al 10%'], [7.5, '#f4f0c4', 'solución cítrica']]], o: 'Segundo puesto en Brukbar',
+    t: ['Con este trago salí segundo en Brukbar y llegué a la final. Arranca con tequila, reposado tres meses.', 'Después entra la banana, pero no como la esperás: es un shrub, con base de vinagre de vino.', 'Y el café llega frío y salado, con un toque cítrico para cerrar.'],
+    h: 'Refrescado. Se sirve en copa presidente.' },
+  { n: 'Rockgroni', de: 'tom', r: ['El clásico de siempre,', 'con la rebeldía de hoy.'], vaso: 'bajo', mezcla: '#e4543f', toque: '', pasos: [[[30, '#d92f3f', 'Campari']], [[22.5, '#ffd0a1', 'soju de durazno con naranja y hongo shiitake']], [[15, '#fff0dc', 'espumante']]], o: 'Un Negroni en clave de rock',
+    t: ['Cuando pienso en algo clásico y con fuerza, pienso en el rock. Y toda banda tiene su frontman, el que jamás se toca: el Campari.', 'Pero en este show, el vermouth se bajó de la banda. Hubo que crear al bajista: soju de durazno, naranja y shiitake. Puro cuerpo y distorsión controlada.', 'Para que la banda suene completa entra el guitarrista: un espumante, y el trago evoluciona con cada sorbo.'],
+    h: 'Refrescado. Se sirve en vaso corto.' },
+  { n: 'Reinvento', de: 'tom', vaso: 'copa', mezcla: '#74301f', toque: '', pasos: [[[45, '#8f2338', 'vermouth rosso Ajenjo']], [[45, '#c98a45', 'jerez Néctar clarificado con queso azul']], [[3, '#FF847C', '3 dashes de bitter de naranja']]], o: 'Dos partes iguales y una sorpresa',
+    t: ['Son dos partes iguales. La primera es vermouth rosso.', 'La segunda es jerez, clarificado con queso azul. Sí, leíste bien: queso azul.', 'Tres dashes de bitter de naranja, y no hace falta nada más.'],
+    h: 'Refrescado. Se sirve en copa cocktail.' },
+  // --- Clásicos
   { n: 'Tom Collins', vaso: 'alto', mezcla: '#f7efc9', toque: 'limon', pasos: [[[45, "#dfe9dd", "gin Old Tom"]], [[30, "#f6e39a", "jugo de limón"], [15, "#fdf3dc", "almíbar"]], [[60, "#ffffff", "soda"]]], r: ['Te dijeron que Tom hablaba mal de vos:', 'entraste por bronca y pediste dos.'], o: 'Nueva York, 1874', vol: 4, txt: 'Entra suave y se queda charlando.',
     t: ['Un amigo te frena por la calle: «¿Conocés a Tom Collins? Está en el bar de la esquina hablando pestes de vos».', 'Vas, furioso. En la barra nadie lo vio, pero alguien jura que recién se fue al bar de al lado. Y allá vas. Tom Collins no existía: era una broma, y media ciudad cayó.', 'Con tanta gente entrando a los gritos a pedir por Tom Collins, el final más lindo es que un bartender les haya servido uno.'],
     h: 'Directo en vaso alto con hielo. Se completa con soda y se revuelve apenas. Limón y cereza.' },
@@ -36,8 +47,9 @@ const HISTORIAS = [
     $('vaso').innerHTML = `<defs><clipPath id="corte"><path d="${v.f}"/></clipPath></defs>${v.pie ? '<path d="M150 204v112M98 324q52-16 104 0z" stroke="#2A363B" stroke-width="7" fill="#2A363B" stroke-linejoin="round"/>' : ''}
       <path d="${v.f}" fill="#ffffff4d"/><rect id="chorro" x="146" width="8" y="-40" height="${v.y0 + 30}" fill="#fff"/><g clip-path="url(#corte)">${capas}<rect id="mezcla" y="${v.y0 - v.h}" width="300" height="${v.h + 20}" fill="${d.mezcla}"/>${v.hielo.map(([a, b, r]) => `<rect x="${a - 20}" y="${b - 20}" width="40" height="40" rx="6" fill="#ffffff80" stroke="#ffffffb0" stroke-width="2" transform="rotate(${r} ${a} ${b})"/>`).join('')}</g>
       <path d="${v.f}" fill="none" stroke="#2A363B" stroke-width="7" stroke-linejoin="round"/><g id="toque">${TOQUES[d.toque] || ''}</g>`;
-    $('van').innerHTML = d.pasos.map((p, i) => p.map((x) => `<li data-p="${i}">${/dash/.test(x[2]) ? x[2] : `${/soda/.test(x[2]) && k === 5 ? '' : String(x[0]).replace('.', ',') + ' ml '}${x[2]}`}</li>`).join('')).join('');
-    [...$('lista').children].forEach((b, i) => b.setAttribute('aria-pressed', i === k)); const L = $('lista'), B = L.children[k]; L.scrollTo({ left: B.offsetLeft - L.clientWidth / 3 });
+    $('van').innerHTML = d.pasos.map((p, i) => p.map((x) => `<li data-p="${i}">${/dash/.test(x[2]) ? x[2] : `${/soda/.test(x[2]) && d.n === 'Ramos Gin Fizz' ? '' : String(x[0]).replace('.', ',') + ' ml '}${x[2]}`}</li>`).join('')).join('');
+    botones.forEach((b) => b.setAttribute('aria-pressed', +b.dataset.i === k)); const B = botones.find((b) => +b.dataset.i === k), L = B.parentNode; L.scrollTo({ left: B.offsetLeft - L.clientWidth / 3 });
+    $('c-nombre').textContent = d.n;
     $('c-origen').textContent = d.o; $('vaso').getBoundingClientRect();
   };
   const contar = (sirve) => {
@@ -46,13 +58,14 @@ const HISTORIAS = [
     $('van').querySelectorAll('li').forEach((l) => l.classList.toggle('si', +l.dataset.p <= p));
     $('mezcla').style.opacity = fin ? 1 : 0; $('toque').style.opacity = fin ? 1 : 0;
     if (sirve && !fin && d.pasos[p].length) { const c = $('chorro'); c.setAttribute('fill', d.pasos[p][0][1]); c.classList.remove('cae'); c.getBoundingClientRect(); c.classList.add('cae'); }
-    $('relato').innerHTML = fin ? `<p class="barras">${d.r.map((x) => `<span>${x}</span>`).join('')}</p><dl><dt>Se hace</dt><dd>${d.h}</dd><dt>Fuerza</dt><dd>${d.vol} de 11. ${d.txt}</dd></dl>` : `<p>${d.t[paso]}</p>`;
+    $('relato').innerHTML = fin ? `${d.r ? `<p class="barras">${d.r.map((x) => `<span>${x}</span>`).join('')}</p>` : ''}<dl><dt>Se hace</dt><dd>${d.h}</dd>${d.vol ? `<dt>Fuerza</dt><dd>${d.vol} de 11. ${d.txt}</dd>` : ''}</dl>` : `<p>${d.t[paso]}</p>`;
     $('mas').textContent = ['¿Y después?', '¿Y después?', 'Probarlo', 'Contame otra'][paso]; $('antes').disabled = !paso;
     $('avance').style.width = `${(paso + 1) * 25}%`;
   };
   const elegir = (i) => { k = (i + HISTORIAS.length) % HISTORIAS.length; paso = 0; armar(); contar(true); };
-  $('lista').innerHTML = HISTORIAS.map((d) => `<button>${d.n}</button>`).join('');
-  [...$('lista').children].forEach((b, i) => { b.onclick = () => elegir(i); });
+  const fila = (nombre, f) => `<div class="fila"><span>${nombre}</span>${HISTORIAS.map((d, i) => (f(d) ? `<button data-i="${i}">${d.n}</button>` : '')).join('')}</div>`;
+  $('lista').innerHTML = fila('De Tom', (d) => d.de === 'tom') + fila('Clásicos', (d) => !d.de);
+  const botones = [...$('lista').querySelectorAll('button')]; botones.forEach((b) => { b.onclick = () => elegir(+b.dataset.i); });
   const seguir = () => { if (paso === 3) return elegir(k + 1); paso++; contar(true); };
   $('mas').onclick = seguir; $('escena').onclick = seguir; $('antes').onclick = () => { if (paso) { paso--; contar(false); } };
   elegir(0);
