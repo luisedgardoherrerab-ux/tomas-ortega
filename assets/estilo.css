@@ -53,14 +53,16 @@ dl{margin:0;display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:12px 14px
 .portada{position:relative;height:100svh;min-height:560px;max-height:1100px;overflow:hidden;background:var(--salvia)}
 #tomas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .portada::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#1d272b 34%,transparent 37%) 0 0/5px 5px;opacity:.2;pointer-events:none}
-.portada h1{position:absolute;z-index:1;left:calc(var(--lado) - .03em);bottom:66px;font:400 min(47vw,58svh)/.78 Bagel,sans-serif;letter-spacing:-.055em;color:var(--rojo)}
+.portada h1{position:absolute;z-index:2;left:calc(var(--lado) - .03em);bottom:calc(103px + clamp(29px,4.2vw,60px));font:400 min(47vw,50svh)/.78 Bagel,sans-serif;letter-spacing:-.055em;color:var(--rojo)}
+.firma{position:absolute;z-index:1;left:0;right:0;bottom:56px;margin:0;padding:0 var(--lado) 20px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;color:var(--durazno)}
+.firma::before{content:"";position:absolute;z-index:-1;inset:-170px 0 0;background:linear-gradient(#2a363b00,#2a363bd9 62%,#2a363b)}
+.firma b{font-weight:500;font-size:clamp(29px,4.2vw,60px);line-height:.95;letter-spacing:-.045em}.firma span{text-align:right;font-size:clamp(14.5px,1.35vw,20px);line-height:1.25;letter-spacing:-.005em}
 .portada nav{position:absolute;z-index:1;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;gap:clamp(12px,3vw,40px);padding:0 var(--lado);background:var(--noche)}
 .portada nav a{color:var(--durazno);font-weight:600;text-decoration:none;padding:12px 0}.portada nav a:hover{text-decoration:underline;text-underline-offset:6px}
-@media(max-width:600px){.portada .firma{top:auto;bottom:calc(72px + 36vw)}.portada nav{justify-content:space-between}.portada nav a{font-size:15.5px}}
+@media(max-width:600px){.portada nav{justify-content:space-between}.portada nav a{font-size:15.5px}}
 /* juego de flair */
 .tapa{position:relative;height:100svh;min-height:600px;max-height:900px;overflow:hidden;background:var(--salvia)}
 .tapa h2{position:absolute;left:0;right:0;top:clamp(56px,7svh,84px);text-align:center;font:400 min(39vw,42svh)/.86 Bagel,sans-serif;letter-spacing:-.05em;color:var(--rojo);transition:opacity .3s}
-.firma{position:absolute;z-index:1;left:var(--lado);top:14px;margin:0;background:var(--noche);color:var(--durazno);padding:8px 13px;font-size:clamp(15px,1.5vw,21px);font-weight:600;line-height:1.25;letter-spacing:-.01em}
 .pie p{margin:0;max-width:34ch;line-height:1.35}
 #juego{position:absolute;inset:0;width:100%;height:100%;z-index:1;touch-action:pan-y}
 .jugando #juego{touch-action:none;cursor:pointer}.jugando h2{opacity:.12}.jugando .pie{visibility:hidden}
@@ -93,8 +95,7 @@ dl{margin:0;display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:12px 14px
 .pantalla{position:relative;aspect-ratio:16/10;background:#11181b;color:var(--durazno);overflow:hidden}
 #ondas{position:absolute;inset:0;width:100%;height:100%}
 .pantalla p{position:absolute;left:12px;right:12px;bottom:14px;margin:0;text-align:center;font-size:19px;line-height:1.25;font-weight:600}
-.pantalla a{color:var(--noche);background:var(--coral);border-radius:99px;padding:9px 18px;display:inline-block;margin-top:8px;font-size:16px;text-decoration:none}
-.lector{margin-top:12px;height:200px;border-radius:8px;overflow:hidden;background:#11181b}.lector iframe{display:block;width:100%;height:200px;border:0}
+.pantalla a{color:inherit;font-size:15px;font-weight:500;opacity:.8;text-underline-offset:4px;display:inline-block;padding:4px 0}
 #temas{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:7px}
 #temas button{width:100%;display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;text-align:left;border:0;border-radius:6px;background:var(--durazno);padding:8px 14px;line-height:1.2;min-height:54px}
 #temas b{font:400 27px/1 Bagel,sans-serif;color:var(--rojo)}#temas small{display:block;font-size:15px;font-weight:500}
