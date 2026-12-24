@@ -1,2 +1,14 @@
-# tomas-ortega
-Web de Tomás Ortega, bartender
+# Tom
+
+Web de Tomás Ortega, bartender. Hecha por Casing Visuals.
+
+Es HTML, CSS y JavaScript sin dependencias: se abre `index.html` y listo.
+
+- Historias y recetas: `assets/historias.js`
+- Beat y sonidos: `assets/sonido.js`
+- Rocola: `assets/rocola.js`
+- Juego de flair: `assets/malabar.js`
+- Colores: arriba de todo en `assets/estilo.css`
+
+Para publicarla: Settings, Pages, rama `main`, carpeta raíz.
+Tipografías Bagel Fat One y Familjen Grotesk, licencia SIL OFL.

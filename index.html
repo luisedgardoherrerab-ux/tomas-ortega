@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tomás Ortega bartender</title>
+<meta name="claude:search" content="Web de Tomás Ortega, Tom, bartender. Tiene aire de hip hop, con fotos serigrafiadas. Cada cóctel se cuenta por partes y el vaso se va llenando a medida que avanza la historia, hasta llegar a la receta. Incluye un juego de flair donde su personaje ilustrado hace volar vasos y botellas, una rocola con sus cinco temas favoritos, fotos y el contacto.">
+<meta name="description" content="Tom, bartender. Cuenta los tragos, experimenta y hace volar los vasos.">
+<meta property="og:title" content="Tomás Ortega, bartender">
+<meta property="og:description" content="Primero la historia, después el trago.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://luisedgardoherrerab-ux.github.io/tomas-ortega/">
+<meta property="og:image" content="https://luisedgardoherrerab-ux.github.io/tomas-ortega/assets/portada.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2399B898'/%3E%3Cpath d='M6 7h20v6h-7v13h-6V13H6z' fill='%23E84A5F'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#99B898">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+<button id="beat" aria-pressed="false"><i><b></b><b></b><b></b></i><span>Poner el beat</span></button>
+<header class="tapa" id="inicio">
+  <h1>Tom</h1>
+  <p class="firma">Tomás Ortega<br>Bartender</p>
+  <canvas id="juego" aria-label="Tom, dibujado con gorra para atrás y anteojos, hace flair con vasos, botellas y cítricos"></canvas>
+  <div class="marcador" id="marcador" hidden><b id="puntos">0</b><span id="vasos"></span><button id="sonido" aria-pressed="true">Sonido: sí</button><button id="salir">Salir</button></div>
+  <p class="aviso" id="aviso" role="status"></p>
+  <div class="pie" id="pie"><nav aria-label="Secciones"><a href="#historias">Historias</a><a href="#tom">Tom</a><a href="#rocola">Rocola</a><a href="#contacto">Contacto</a></nav><button id="jugar">Hacer flair</button></div>
+  <div class="final" id="final" role="dialog" aria-modal="true" aria-labelledby="f-nombre" hidden>
+    <p id="f-puntos"></p>
+    <h3 id="f-nombre" tabindex="-1"></h3>
+    <p id="f-lleva"></p>
+    <p id="f-cuento"></p>
+    <div><button class="lleno" id="otra">Otra ronda</button><button id="cerrar">Cerrar</button></div>
+    <small>Trago inventado por el juego con lo que más atajaste.</small>
+  </div>
+</header>
+<main>
+<section class="idea">
+  <img src="assets/retrato.webp" alt="Tom con capucha, gorra para atrás y anteojos, de noche" width="880" height="1100">
+  <div><h2>Primero la historia, después el trago.</h2>
+  <p>Tom te cuenta algo. Mientras tanto prueba, mezcla, cambia de idea, y la coctelera da dos vueltas en el aire antes de caer en su mano. En la barra eso se llama flair.</p></div>
+</section>
+<section class="historias" id="historias" aria-label="Historias de cócteles">
+  <div class="entrada"><img src="assets/cuenta.webp" alt="Tom cuenta algo apoyado en la barra y la gente lo escucha" width="1300" height="1004" loading="lazy"><h2>Historias que se toman</h2></div>
+  <div class="lista" id="lista" role="group" aria-label="Elegí un trago"></div>
+  <div class="mesa">
+    <div class="escena" id="escena"><svg id="vaso" viewBox="0 0 300 340" role="img" aria-label="El trago se va sirviendo con la historia"></svg><ul id="van" aria-label="Lo que ya está en el vaso"></ul></div>
+    <div class="cuento"><p class="origen" id="c-origen"></p><div id="relato" aria-live="polite"></div><div class="pasos"><button id="antes" aria-label="Volver un paso"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><button id="mas"></button></div><div class="linea"><i id="avance"></i></div></div>
+  </div>
+  <p class="propios">Los tragos de Tom, con sus propias historias, se estrenan acá.</p>
+</section>
+<section class="tom" id="tom">
+  <div class="t1"><img src="assets/chorro.webp" alt="Tom sirve desde lo alto y el chorro cae derecho" width="1100" height="590" loading="lazy"><h2>Cuenta</h2><p>Te apoyás en la barra y arranca: un lugar, un personaje, un problema. El trago es cómo termina.</p></div>
+  <div class="t2"><h2>Prueba</h2><img src="assets/vela.webp" alt="Tom trabaja en la barra a la luz de una vela" width="1075" height="1100" loading="lazy"><p>Le gusta experimentar. Cambia una cosa, después otra, y se queda con lo que le sorprende.</p></div>
+  <div class="t3"><img src="assets/medida.webp" alt="Tom mide un trago con la botella bien arriba" width="852" height="1100" loading="lazy"><h2>Agita</h2><p>Vasos, botellas y coctelera en el aire. No es apuro, es ritmo.</p></div>
+  <div class="t4"><h2>Brinda</h2><img src="assets/copa.webp" alt="Tom toma un cóctel en copa bajo luz roja" width="878" height="1100" loading="lazy"><p>Relajado, suelto, con una energía que se contagia de un lado al otro de la barra.</p></div>
+</section>
+<section class="musica" id="rocola">
+  <div class="intro"><h2>La rocola de Tom</h2><p>Cinco temas para encontrar la esencia de la bebida y el rock. Elegí uno y seguí recorriendo la página.</p><canvas id="tigre" role="img" aria-label="Un tigre con gorra y anteojos baila al lado de la rocola"></canvas></div>
+  <div class="rocola"><div class="arco"><div class="pantalla" id="pantalla"><p>Elegí un tema</p></div></div><ol id="temas"></ol><div class="rejilla"></div></div>
+</section>
+<section class="contacto" id="contacto">
+  <h2>¿Qué inventamos?</h2>
+  <div><p>Un evento, una barra invitada o un trago que todavía no existe.</p><a href="https://www.instagram.com/oldtom_._/" target="_blank" rel="noopener">Escribirle a Tom por Instagram</a><p>@oldtom_._</p></div>
+</section>
+</main>
+<footer>Beber con moderación. Prohibida su venta a menores de 18 años.</footer>
+<script src="assets/sonido.js"></script>
+<script src="assets/historias.js"></script>
+<script src="assets/rocola.js"></script>
+<script src="assets/malabar.js"></script>
+</body>
+</html>
