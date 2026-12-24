@@ -2,16 +2,17 @@
 // vaso: alto, bajo o copa. pasos: qué se sirve con cada parte de la historia: [ml, color, nombre].
 // mezcla: color final. toque: con qué se termina (limon o naranja).
 const HISTORIAS = [
-  // --- De Tom (de: 'tom'). El texto de Reinvento es provisorio, hasta tener su relato.
+  // --- De Tom (de: 'tom'), con sus relatos
   { n: 'Cadenas rotas', de: 'tom', vaso: 'copa', mezcla: '#9a6132', toque: '', pasos: [[[60, '#f3dda6', 'tequila Espolòn reposado, 3 meses']], [[22.5, '#f6cf58', 'shrub de banana con vinagre de vino']], [[22.5, '#3b2117', 'cold brew salino al 10%'], [7.5, '#f4f0c4', 'solución cítrica']]], o: 'Segundo puesto en Brukbar',
     t: ['Nació de las etiquetas de Espolòn, inspiradas en los grabados de José Guadalupe Posada. Y de algo que comparten México y Argentina: pueblos que se levantaron contra la opresión europea.', 'El shrub de banana es la parte ácida de la revolución.', 'El cold brew son las largas cabalgadas de los guerrilleros, de provincia en provincia, para levantarlas.'],
     r: ['Arte e historia para que permanezcan,', 'con un laburo bien ancestral.'],
     h: 'Refrescado. Se sirve en copa presidente.' },
   { n: 'Rockgroni', de: 'tom', r: ['El clásico de siempre,', 'con la rebeldía de hoy.'], vaso: 'bajo', mezcla: '#e4543f', toque: '', pasos: [[[30, '#d92f3f', 'Campari']], [[22.5, '#ffd0a1', 'soju de durazno con naranja y hongo shiitake']], [[15, '#fff0dc', 'espumante']]], o: 'Un Negroni en clave de rock',
-    t: ['Cuando pienso en algo clásico y con fuerza, pienso en el rock. Y toda banda tiene su frontman, el que jamás se toca: el Campari.', 'Pero en este show, el vermouth se bajó de la banda. Hubo que crear al bajista: soju de durazno, naranja y shiitake. Puro cuerpo y distorsión controlada.', 'Para que la banda suene completa entra el guitarrista: un espumante, y el trago evoluciona con cada sorbo.'],
+    t: ['Quise armar una banda de rock adentro de un cóctel. El Campari es el vocalista: sin él no hay banda.', 'El vermouth se bajó de la banda. En el bajo entró el soju de durazno y hongo, con esa profundidad que hace falta para que te atrape.', 'El espumante es el baterista: va marcando el tiempo.'],
     h: 'Refrescado. Se sirve en vaso corto.' },
-  { n: 'Reinvento', de: 'tom', vaso: 'copa', mezcla: '#74301f', toque: '', pasos: [[[45, '#8f2338', 'vermouth rosso Ajenjo']], [[45, '#c98a45', 'jerez Néctar clarificado con queso azul']], [[3, '#FF847C', '3 dashes de bitter de naranja']]], o: 'Dos partes iguales y una sorpresa',
-    t: ['Son dos partes iguales. La primera es vermouth rosso.', 'La segunda es jerez, clarificado con queso azul. Sí, leíste bien: queso azul.', 'Tres dashes de bitter de naranja, y no hace falta nada más.'],
+  { n: 'Reinvento', de: 'tom', vaso: 'copa', mezcla: '#74301f', toque: '', pasos: [[[45, '#8f2338', 'vermouth rosso Ajenjo']], [[45, '#c98a45', 'jerez Néctar clarificado con queso azul']], [[3, '#FF847C', '3 dashes de bitter de naranja']]], o: 'Mewtwo contra Mew',
+    t: ['El desafío era crear un cóctel inspirado en una película taquillera de los 90. Soy fanático de Pokémon, así que elegí la obvia.', 'Me quedé con el comienzo, el que en muchos países no se vio: un científico investiga la clonación para recuperar a su hija, que murió.', 'Y con un encuentro: Mewtwo y la nena, en un espacio creado por ellos.'],
+    r: ['No es un cóctel para cualquiera:', 'hay que estar listo para escuchar y comprender.'],
     h: 'Refrescado. Se sirve en copa cocktail.' },
   // --- Clásicos
   { n: 'Tom Collins', vaso: 'alto', mezcla: '#f7efc9', toque: 'limon', pasos: [[[45, "#dfe9dd", "gin Old Tom"]], [[30, "#f6e39a", "jugo de limón"], [15, "#fdf3dc", "almíbar"]], [[60, "#ffffff", "soda"]]], r: ['Te dijeron que Tom hablaba mal de vos:', 'entraste por bronca y pediste dos.'], o: 'Nueva York, 1874', vol: 4, txt: 'Entra suave y se queda charlando.',
