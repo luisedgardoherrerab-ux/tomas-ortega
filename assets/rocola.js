@@ -1,37 +1,34 @@
-// Los cinco temas de Tom. "s" es el código del tema en Spotify; "b", los golpes por minuto para las ondas; "c", el color.
+// Los cinco temas de Tom. "v" es el audio oficial en YouTube (solo se ve la tapa del disco);
+// "b", los golpes por minuto para las ondas; "c", el color.
 const TEMAS = [
-  { t: 'Bleed It Out', a: 'Linkin Park', s: '0UFDKFqW2oGspYeYqo9wjA', b: 140, c: '#E84A5F' },
-  { t: 'Demolición', a: 'Los Saicos', s: '3dTcwy3L3fOP0vm4Lz0zdD', b: 160, c: '#FF9468' },
-  { t: 'La lanza', a: 'Babasónicos', s: '40PFDsokiYouQUg4oBY1WQ', b: 91, c: '#99B898' },
-  { t: 'Puesto', a: 'Babasónicos', s: '5zpZUFF7YyPG90nkR88RYd', b: 120, c: '#FF847C' },
-  { t: 'Amor de contramano', a: 'Los Gardelitos', s: '7JgwIV9KCu0CdpfBxPmjjV', b: 100, c: '#FECEA8' },
+  { t: 'Bleed It Out', a: 'Linkin Park', v: 'PIidgyl8U9s', b: 140, c: '#E84A5F' },
+  { t: 'Demolición', a: 'Los Saicos', v: 'eDI613pbcJU', b: 160, c: '#FF9468' },
+  { t: 'La lanza', a: 'Babasónicos', v: 'eu5ejYSk8QM', b: 91, c: '#99B898' },
+  { t: 'Puesto', a: 'Babasónicos', v: 'k1_5m8wmodM', b: 120, c: '#FF847C' },
+  { t: 'Amor de contramano', a: 'Los Gardelitos', v: 'jAXIf-JASqo', b: 100, c: '#FECEA8' },
 ];
 {
   const $ = (i) => document.getElementById(i), l = $('temas'), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let k = -1, control = null, sonando = false, arranco = false, pedido = 0;
+  let k = -1, yt = null, api = null, sonando = false;
   const escribir = (h) => { $('suena').innerHTML = h; };
   const estado = () => { [...l.querySelectorAll('button')].forEach((b, i) => b.setAttribute('aria-pressed', i === k)); if (sonando || SONIDO.suena) document.body.dataset.suena = 1; else delete document.body.dataset.suena; };
-  const enlace = () => { $('lector').hidden = true; if (k >= 0) escribir(`${TEMAS[k].t}<br><a href="https://open.spotify.com/track/${TEMAS[k].s}" target="_blank" rel="noopener">Escuchar en Spotify</a>`); };
-  // el lector de Spotify se carga recién cuando alguien elige un tema
-  const lector = () => new Promise((si, no) => {
-    if (control) return si(control);
-    window.onSpotifyIframeApiReady = (api) => api.createController($('spotify'), { uri: `spotify:track:${TEMAS[Math.max(0, k)].s}`, width: '100%', height: 80 }, (ct) => {
-      ct.addListener('ready', () => { control = ct; si(ct); });
-      ct.addListener('playback_update', (e) => {
-        const { isPaused, position, duration } = e.data; sonando = !isPaused; if (sonando) { arranco = true; if (SONIDO.suena) SONIDO.beat(false); } estado();
-        if (arranco && isPaused && duration && position >= duration - 600) { arranco = false; poner((k + 1) % TEMAS.length); }
-      });
-    });
-    const s = document.createElement('script'); s.src = 'https://open.spotify.com/embed/iframe-api/v1'; s.onerror = no; document.body.append(s); setTimeout(no, 9000);
-  });
+  const enlace = () => { $('lector').hidden = true; if (k >= 0) escribir(`${TEMAS[k].t}<br><a href="https://www.youtube.com/watch?v=${TEMAS[k].v}" target="_blank" rel="noopener">Escuchar en YouTube</a>`); };
+  // el reproductor de YouTube se pide cuando la rocola está por aparecer
+  const cargar = () => (api = api || new Promise((si, no) => { window.onYouTubeIframeAPIReady = () => si(window.YT); const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = no; document.body.append(s); setTimeout(no, 9000); }));
+  const cambio = (e) => { sonando = e.data === 1 || e.data === 3; if (sonando && SONIDO.suena) SONIDO.beat(false); estado(); if (e.data === 0) poner((k + 1) % TEMAS.length); };
   async function poner(i) {
-    if (i === k && control) { control.togglePlay(); return; }
-    const yo = ++pedido, nuevo = !control; k = i; arranco = false; if (SONIDO.suena) SONIDO.beat(false); escribir(`${TEMAS[i].t}, ${TEMAS[i].a}`); $('lector').hidden = false; estado();
-    try { const ct = await lector(); if (yo !== pedido) return; if (!nuevo) ct.loadUri(`spotify:track:${TEMAS[i].s}`); ct.play(); } catch (e) { if (yo === pedido) enlace(); }
+    if (i === k && yt) { if (sonando) yt.pauseVideo(); else yt.playVideo(); return; }
+    k = i; if (SONIDO.suena) SONIDO.beat(false); escribir(`${TEMAS[i].t}, ${TEMAS[i].a}`); $('lector').hidden = false; estado();
+    if (yt) { yt.loadVideoById(TEMAS[i].v); return; }
+    try {
+      const YT = await cargar(); if (yt) return;
+      const nuevo = new YT.Player('audio', { host: 'https://www.youtube-nocookie.com', width: '100%', height: '200', videoId: TEMAS[k].v, playerVars: { autoplay: 1, playsinline: 1, rel: 0, controls: 0, disablekb: 1, iv_load_policy: 3 }, events: { onReady: () => { yt = nuevo; nuevo.playVideo(); }, onStateChange: cambio, onError: enlace } });
+    } catch (e) { enlace(); }
   }
   l.innerHTML = TEMAS.map((x, i) => `<li><button aria-pressed="false"><b>${i + 1}</b><span>${x.t}<small>${x.a}</small></span></button></li>`).join('');
   [...l.querySelectorAll('button')].forEach((b, i) => { b.onclick = () => poner(i); });
-  SONIDO.alCambiar((si) => { if (si && control && sonando) control.pause(); estado(); });
+  SONIDO.alCambiar((si) => { if (si && yt && sonando) yt.pauseVideo(); estado(); });
+  document.addEventListener('securitypolicyviolation', (e) => { if (/youtube/.test(e.blockedURI)) enlace(); });
 
   // ondas ilustradas: barras en espejo que laten con el tempo de cada tema
   const cv = $('ondas'), c = cv.getContext('2d'), N = 27, alto = new Float32Array(N); let W = 0, H = 0, ve = false, id = 0, fase = 0, antes = 0;
@@ -46,5 +43,5 @@ const TEMAS = [
     if (ve && !quieto) id = requestAnimationFrame(dibujar);
   };
   const ro4 = new ResizeObserver(() => { const q = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * q; cv.height = H * q; c.setTransform(q, 0, 0, q, 0, 0); if (!id) id = requestAnimationFrame(dibujar); }); ro4.observe(cv);
-  const io4 = new IntersectionObserver(([e]) => { ve = e.isIntersecting; if (ve && !id) id = requestAnimationFrame(dibujar); }); io4.observe(cv);
+  const io4 = new IntersectionObserver(([e]) => { ve = e.isIntersecting; if (ve) { cargar().catch(() => {}); if (!id) id = requestAnimationFrame(dibujar); } }, { rootMargin: '600px 0px' }); io4.observe(cv);
 }

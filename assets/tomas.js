@@ -8,7 +8,7 @@
   const CORTE = 60 / 88 * 2; let W = 0, H = 0, ve = true, id = 0, adelanto = 0;
   const medir = () => { const q = Math.min(devicePixelRatio || 1, 1.5); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * q; cv.height = H * q; c.setTransform(q, 0, 0, q, 0, 0); };
   function dibujar(ms) {
-    if (!W) return; const P = W > 760 ? 3 : 1, w = W / P, ac = SONIDO.ac, base = SONIDO.suena && ac ? ac.currentTime : ms / 1000;
+    if (!W) return; const P = W > 760 ? 3 : 1, w = W / P, base = SONIDO.suena && SONIDO.desde() ? SONIDO.desde() : ms / 1000;
     for (let i = 0; i < P; i++) {
       const s = base + adelanto + i * CORTE / P, k = Math.floor(s / CORTE), T = TOMAS[(k * (P === 3 ? 3 : 1) + i * 4) % 5]; if (!T.ok) continue;
       const f = Math.floor((s % CORTE) * T.vel), v = f % (2 * T.n - 2), j = v < T.n ? v : 2 * T.n - 2 - v, z = 1.03 + (s % CORTE) * 0.035;

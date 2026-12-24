@@ -106,6 +106,8 @@
     }
     const k = quieto || !m.x ? 1 : 0.45; m.x += (tx - m.x) * k; m.y += (ty - m.y) * k;
   });
+  const curva = (f, d) => { c.fillStyle = f; c.fill(new Path2D(d)); };
+  const T = '#FF9468';
   // Tom: gorra para atrás, anteojos cuadrados, pelo largo, piercings y tatuajes
   const PIEL = '#FFD3AE', SOMBRA = '#F0A581', RUBIO = '#F2C45A';
   const pelo = (d) => { curva(RUBIO, d); trazo(d, 5); };
@@ -143,15 +145,9 @@
     c.save(); c.translate(m.x, m.y); c.rotate(an + Math.PI / 2); c.scale(u, u); const dedos = (w, f) => { c.strokeStyle = f; c.lineWidth = w; [-15, -5, 5, 15].forEach((x, i) => { c.beginPath(); c.moveTo(x, -10); c.lineTo(x * 1.35, -32 - (i === 1 || i === 2 ? 7 : 0)); c.stroke(); }); c.beginPath(); c.moveTo(-s * 12, 4); c.lineTo(-s * 32, -11); c.stroke(); };
     dedos(16, C.b); rr(-23, -19, 46, 40, 16, C.b); dedos(9, PIEL); rr(-19, -16, 38, 33, 13, PIEL); rr(1, -29, 11, 5, 2, C.r); c.restore();
   };
-  // el tigre: buzo, cadena, gorra para atrás y anteojos cuadrados
-  const curva = (f, d) => { c.fillStyle = f; c.fill(new Path2D(d)); };
-  const T = '#FF9468';
-  const tigre = () => {
-    const b = quieto ? 0 : -Math.abs(Math.sin(reloj * Math.PI * 88 / 60)) * 6; c.save(); c.translate(W / 2, suelo); c.scale(u, u); c.lineCap = c.lineJoin = 'round';
-    c.strokeStyle = C.b; c.lineWidth = 28; const cola = new Path2D(`M70 6C165 0 182 -62 ${146 + b} -112`); c.stroke(cola); c.strokeStyle = T; c.lineWidth = 21; c.stroke(cola); c.save(); c.setLineDash([9, 17]); c.lineCap = 'butt'; c.strokeStyle = C.b; c.stroke(cola); c.restore(); circ(146 + b, -112, 13, C.b);
-    curva(C.n, 'M-100 12C-108-70-74-122 0-122S108-70 100 12z'); curva(C.b, 'M-62-112C-40-66 40-66 62-112 40-138-40-138-62-112z');
-    c.strokeStyle = C.d; c.lineWidth = 8; c.setLineDash([1, 11]); c.stroke(new Path2D('M-42-98Q0 10 42-98')); c.setLineDash([]); circ(0, -34, 19, C.d); poli(C.r, [-9, -45], [9, -45], [0, -20]);
-    c.translate(0, -182 + b); c.rotate(quieto ? 0 : Math.sin(reloj * 1.5) * 0.04);
+  // la cabeza de la rocola: un tigre con gorra para atrás y anteojos cuadrados, agarrado de la pantalla
+  const tigre = (b, giro) => {
+    c.save(); c.translate(W / 2, suelo - 104 * u + b * u); c.rotate(giro); c.scale(u, u); c.lineCap = c.lineJoin = 'round';
     for (const s of [-1, 1]) { circ(s * 66, -62, 27, C.b); circ(s * 66, -62, 21, T); circ(s * 64, -58, 12, C.d); }
     curva(T, 'M-88-6C-92-66-54-92 0-92S92-66 88-6C96 40 60 76 0 76S-96 40-88-6z');
     curva(C.d, 'M-91 22C-70 18-52 26-40 40-20 20 20 20 40 40 52 26 70 18 91 22 84 58 48 76 0 76S-84 58-91 22z');
@@ -162,11 +158,13 @@
     for (const s of [-1, 1]) for (const k of [0, 1, 2]) circ(s * (26 + k * 8), 38 + (k % 2) * 7, 2, C.b);
     c.restore();
   };
-  const brazo = (m, s) => {
-    const x0 = W / 2 + s * 78 * u, y0 = suelo - 68 * u, cx = W / 2 + s * 150 * u, cy = suelo - 6 * u, d = new Path2D(`M${x0} ${y0}Q${cx} ${cy} ${m.x} ${m.y}`), an = Math.atan2(m.y - cy, m.x - cx);
-    c.lineCap = 'round'; c.strokeStyle = C.b; c.lineWidth = 40 * u; c.stroke(d); c.strokeStyle = C.n; c.lineWidth = 34 * u; c.stroke(d);
-    c.save(); c.translate(m.x, m.y); c.rotate(an + Math.PI / 2); c.scale(u, u); rr(-20, 4, 40, 32, 5, C.b); rr(-16, -4, 32, 32, 6, T); poli(C.b, [-16, 12], [-2, 16], [-16, 20]); poli(C.b, [16, 10], [2, 14], [16, 18]);
-    circ(0, -8, 25, C.b); circ(0, -8, 21, T); circ(0, -3, 8.5, C.d); for (const [x, y] of [[-12, -13], [0, -19], [12, -13]]) circ(x, y, 4.6, C.d); c.restore();
+  const patas = (b) => {
+    for (const s of [-1, 1]) {
+      c.save(); c.translate(W / 2 + s * 116 * u, suelo - (34 + (s > 0 ? b : -b)) * u); c.scale(u, u); c.lineCap = c.lineJoin = 'round';
+      c.fillStyle = T; c.strokeStyle = C.b; c.lineWidth = 5; const p = new Path2D('M-31-26Q-32-46 0-46 32-46 31-26L30 6Q29 26 0 26-29 26-30 6z'); c.fill(p); c.stroke(p);
+      for (const y of [-34, -20]) { poli(C.b, [-29, y - 4], [-8, y + 1], [-29, y + 6]); poli(C.b, [29, y - 4], [8, y + 1], [29, y + 6]); }
+      c.lineWidth = 4; for (const x of [-10, 10]) c.stroke(new Path2D(`M${x} 6V24`)); c.restore();
+    }
   };
   const cosa = (o) => { c.save(); c.translate(o.x, o.y); c.rotate(o.a); const e = Math.max(u, 0.85) * (1 + (o.toque || 0) * 1.5); c.scale(e, e); TIPOS[o.t](); c.restore(); };
   const dibujar = () => {
@@ -182,13 +180,13 @@
   const ro = new ResizeObserver(() => { medir(); arrancar(); }); ro.observe(cv);
   const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) arrancar(); }); io.observe(cv);
   medir(); arrancar();
-  // el tigre acompaña en la rocola y baila cuando suena algo
+  // el tigre es la cabeza de la rocola y mueve la cabeza cuando suena algo
   const tv = $('tigre'), c2 = tv.getContext('2d'); let tvOk = false, tvT = 0;
   const bailar = (t) => {
     if (!tvOk) return; const q = Math.min(devicePixelRatio || 1, 2), w = tv.clientWidth, h = tv.clientHeight; if (tv.width !== Math.round(w * q)) { tv.width = Math.round(w * q); tv.height = Math.round(h * q); }
     const dt = Math.min(0.05, (t - tvT) / 1000 || 0); tvT = t; const g = [c, W, suelo, u, reloj]; relojT += dt * (document.body.dataset.suena ? 1 : 0.25);
-    c = c2; W = w; suelo = h; u = Math.min(w / 380, h / 300); reloj = relojT; c.setTransform(q, 0, 0, q, 0, 0); c.clearRect(0, 0, w, h); tigre();
-    const o = document.body.dataset.suena ? Math.sin(relojT * Math.PI * 88 / 60) * 26 : 0; brazo({ x: w / 2 - 118 * u, y: h - (96 + o) * u }, -1); brazo({ x: w / 2 + 118 * u, y: h - (96 - o) * u }, 1);
+    c = c2; W = w; suelo = h; u = w / 330; c.setTransform(q, 0, 0, q, 0, 0); c.clearRect(0, 0, w, h);
+    const s = document.body.dataset.suena, p = Math.sin(relojT * Math.PI * 88 / 60); tigre(quieto ? 0 : -Math.abs(p) * (s ? 9 : 3), quieto ? 0 : Math.sin(relojT * Math.PI * 44 / 60) * (s ? 0.07 : 0.025)); patas(s && !quieto ? p * 5 : 0);
     [c, W, suelo, u, reloj] = g; if (!quieto) requestAnimationFrame(bailar);
   };
   let relojT = 0; const io2 = new IntersectionObserver(([e]) => { const a = tvOk; tvOk = e.isIntersecting; if (tvOk && !a) requestAnimationFrame(bailar); }); io2.observe(tv);

@@ -13,3 +13,5 @@ Es HTML, CSS y JavaScript sin dependencias: se abre `index.html` y listo.
 
 Para publicarla: Settings, Pages, rama `main`, carpeta raíz.
 Tipografías Bagel Fat One y Familjen Grotesk, licencia SIL OFL.
+
+Música de fondo (`assets/tema.mp3`): producción original, con muestras de saxo y contrabajo de tonejs-instruments (CC-BY 3.0).
