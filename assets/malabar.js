@@ -1,6 +1,6 @@
 // Flair: Tom juega solo; al jugar, los vasos los mantiene quien visita.
 {
-  const $ = (i) => document.getElementById(i), cv = $('juego'), c1 = cv.getContext('2d'), tapa = $('inicio');
+  const $ = (i) => document.getElementById(i), cv = $('juego'), c1 = cv.getContext('2d'), tapa = $('flair');
   const C = { s: '#99B898', d: '#FECEA8', k: '#FF847C', r: '#E84A5F', n: '#2A363B', b: '#1d272b' };
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let c = c1, W = 0, H = 0, u = 1, suelo = 0, modo = 'solo', cosas = [], trozos = [], puntos = 0, vidas = 3, atajadas = 0, cuenta = {}, shake = 0, barra = 0, antes = null, venia = false, visible = true, avisoT, ult = 0, reloj = 0;

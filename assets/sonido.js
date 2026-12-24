@@ -43,6 +43,6 @@ const SONIDO = (() => {
   };
 })();
 {
-  const b = document.getElementById('beat'); SONIDO.alCambiar((si) => { b.setAttribute('aria-pressed', si); b.lastElementChild.textContent = si ? 'Parar el beat' : 'Poner el beat'; });
+  const b = document.getElementById('beat'); SONIDO.alCambiar((si) => { b.setAttribute('aria-pressed', si); b.lastElementChild.textContent = si ? 'Parar música' : 'Poner música'; });
   b.onclick = () => SONIDO.beat(!SONIDO.suena);
 }
