@@ -2,7 +2,7 @@
 const TEMAS = [
   { t: 'Bleed It Out', a: 'Linkin Park', v: 'OnuuYcqhzCE' },
   { t: 'Demolición', a: 'Los Saicos', v: 'HGa4DqpK42k' },
-  { t: 'La lanza', a: 'Babasónicos', v: 'Lrn8XIU1xqM' },
+  { t: 'La lanza', a: 'Babasónicos', v: 'eu5ejYSk8QM' },
   { t: 'Puesto', a: 'Babasónicos', v: 'k1_5m8wmodM' },
   { t: 'Amor de contramano', a: 'Los Gardelitos', v: 'VJHV19A2Q_4' },
 ];
